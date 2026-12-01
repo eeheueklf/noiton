@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { signIn, useSession } from "next-auth/react";
 import { Heart, Upload, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -31,15 +32,11 @@ export default function Home() {
   }
   return (
     <div className="min-h-screen bg-gray-50">
-    <header className="h-[64px] sticky top-0 z-[50] bg-gray-50" 
-        style={{ fontFamily: 'NanumHuman, sans-serif' }}>
+    <header className="h-[64px] sticky top-0 z-[50] bg-gray-50">
       <div className="max-w-full h-full mx-auto px-6 flex items-center justify-between">
           {/* 로고 */}
           <Link href="/" className="flex items-center gap-2">
-              <span className="font-bold text-[24px] tracking-tighter hidden sm:block" 
-                      style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                  NOITON
-              </span>
+              <Image src="/logo.svg" alt="Noiton" width={94} height={38} className="hidden sm:block" />
           </Link>
       </div>
     </header>

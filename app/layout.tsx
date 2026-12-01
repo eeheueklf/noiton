@@ -1,5 +1,4 @@
 import "./globals.css";
-import localFont from 'next/font/local'
 import { Providers } from "@/components/providers";
 import { Metadata } from "next"; 
 
@@ -32,23 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const nanumHuman = localFont({
-  src: [
-    { path: '../public/font/NanumHumanRegular.woff2', weight: '400' },
-    { path: '../public/font/NanumHumanBold.woff2', weight: '700' },
-  ],
-  variable: '--font-nanum',
-  display: 'swap',
-})
-
-const Montserrat = localFont({
-  src: [
-    { path: '../public/font/Montserrat-VariableFont_wght.woff2'},
-  ],
-  variable: '--font-mont',
-  display: 'swap',
-})
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -64,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${nanumHuman.className} ${nanumHuman.variable}  ${Montserrat.variable} antialiased text-[#1e1e1e]`}>
+      <body className="antialiased text-[#1e1e1e]">
           <Providers>
             {children}
           </Providers> 

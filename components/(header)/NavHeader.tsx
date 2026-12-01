@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import AccountDropDown from "./AccountDropdown";
@@ -37,9 +38,7 @@ export default function NavHeader() {
       <div className="max-w-[1200px] h-full mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2">
-            <span className="font-bold text-[24px] tracking-tighter hidden sm:block font-[family-name:var(--font-mont)]">
-              Noiton
-            </span>
+            <Image src="/logo.svg" alt="Noiton" width={94} height={38} className="hidden sm:block" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
