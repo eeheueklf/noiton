@@ -18,7 +18,6 @@ const HomeSearchBar = dynamic(() =>
                     alt="banner"
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
-                    priority
                     className="object-contain transition-transform duration-500 hover:scale-110"
                     />
                 </div>

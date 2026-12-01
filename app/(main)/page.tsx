@@ -42,6 +42,7 @@ export default async function Home() {
         subtitle="가장 많이 찾는" 
         templates={popularTemplates} 
         href="/templates?sort=popular"
+        isFirstSection
       />
 
       {CATEGORY_CONFIG.map(({path, label, subtitle}, index) => (

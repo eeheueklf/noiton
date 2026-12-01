@@ -8,13 +8,18 @@ interface TemplatePreviewProps{
     subtitle?:string;
     templates:Template[];
     href?:string;
+    isFirstSection?:boolean;
 }
+
+// LCP 요소(Lighthouse 측정): 모바일(1열)은 첫 카드, 데스크톱(3열)은 두 번째 카드
+const LCP_PRELOAD_COUNT = 2;
 
 export function TemplatePreview({
     title,
     subtitle,
     templates,
     href,
+    isFirstSection = false,
 }: TemplatePreviewProps){
   return (
     <section className="max-w-[1200px] w-full mx-auto px-6 py-16">
@@ -36,6 +41,7 @@ export function TemplatePreview({
                 key={template.id} 
                 template={template} 
                 index={index}
+                preload={isFirstSection && index < LCP_PRELOAD_COUNT}
                 />
             ))}
         </TemplateGrid>
