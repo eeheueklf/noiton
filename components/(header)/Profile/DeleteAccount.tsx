@@ -3,30 +3,23 @@
 import { useState } from "react";
 import { ChevronRight, AlertTriangle } from "lucide-react";
 import { signOut } from "next-auth/react";
-import { createClient } from "@/utils/supabase/client";
+import { deleteAccount } from "@/features/profile/actions";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 
 interface DeleteAccountProps {
-  userId: string;
   onClose: () => void;
 }
 
-export default function DeleteAccount({ userId, onClose }: DeleteAccountProps) {
+export default function DeleteAccount({ onClose }: DeleteAccountProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmText, setConfirmText] = useState("");
-  const supabase = createClient();
 
   const handleDeleteAccount = async () => {
     if (confirmText !== "탈퇴하기") return;
 
     setIsDeleting(true);
     try {
-      const { error } = await supabase
-        .from("users")
-        .delete()
-        .eq("id", userId);
-
-      if (error) throw error;
+      await deleteAccount();
 
       alert("계정이 삭제되었습니다. 이용해 주셔서 감사합니다.");
       await signOut({ callbackUrl: "/" }); 

@@ -2,34 +2,23 @@
 
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { createClient } from "@/utils/supabase/client";
+import { getLikedTemplateIds } from "@/features/template/actions";
 import LikeButtonIcon from "@/features/template/components/LikeButtonIcon";
 
 export function LikeStatus({ templateId }: { templateId: string }) {
-  const { data: session, status } = useSession();
-  const supabase = createClient();
+  const { status } = useSession();
 
-  const { data: isLiked, isLoading } = useQuery({
-    queryKey: ["templateLike", templateId],
-    queryFn: async () => {
-      if (!session?.user?.id) return false;
-
-      const { data, error } = await supabase
-        .from("likes")
-        .select("*")
-        .match({ user_id: session.user.id, template_id: templateId })
-        .maybeSingle();
-
-      if (error) return false;
-      return !!data;
-    },
-    enabled: status === "authenticated", 
+  // 카드마다 조회하지 않고, 찜한 id 목록을 한 번 받아 모든 카드가 공유
+  const { data: likedIds, isLoading } = useQuery({
+    queryKey: ["likedTemplateIds"],
+    queryFn: () => getLikedTemplateIds(),
+    enabled: status === "authenticated",
     staleTime: 1000 * 60 * 5,
   });
 
   return (
     <div className="flex items-center">
-      <LikeButtonIcon isLiked={!!isLiked} isPending={status === "loading" || isLoading} />
+      <LikeButtonIcon isLiked={!!likedIds?.includes(templateId)} isPending={status === "loading" || isLoading} />
     </div>
   );
 }
