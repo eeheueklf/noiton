@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# usage: measure.sh <phase>
+# usage: measure.sh <phase> [url]  (url 기본값 http://localhost:3100)
 # 실패해서 리포트가 생성되지 않은 실행만 최대 2회 재시도 (측정값을 버리지 않음)
 set -e
 PHASE=$1
-URL=http://localhost:3100
+URL=${2:-http://localhost:3100}
 cd /c/Users/ha000/orca/workspaces/noiton/spookfish
 mkdir -p docs/perf/$PHASE
 for w in 1 2 3; do curl -s -o /dev/null -w "warmup ttfb=%{time_starttransfer}\n" $URL; done
