@@ -32,7 +32,7 @@ export default function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onC
 
     setIsUpdating(true);
     try {
-      const publicUrl = await updateProfileImage(file, userInfo.id, userInfo.image || null);
+      const publicUrl = await updateProfileImage(file);
       await updateImage(publicUrl);
     } catch (err) {
       alert("이미지 업로드에 실패했습니다.");
@@ -48,7 +48,7 @@ export default function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onC
     
     setIsUpdating(true);
     try {
-      await removeProfileImage(userInfo.image ?? null); 
+      await removeProfileImage();
       await updateImage(null); 
     } catch (err) {
       console.error("제거 중 에러 발생:", err);
@@ -154,8 +154,7 @@ export default function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onC
         )}
 
         {isDeletingAccount && (
-          <DeleteAccount 
-            userId={userInfo.id}
+          <DeleteAccount
             onClose={() => setIsDeletingAccount(false)} 
           />
         )}

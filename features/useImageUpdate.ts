@@ -1,59 +1,30 @@
 "use client";
 
-import { createClient } from "@/utils/supabase/client";
+import { uploadProfileImage, removeProfileImage as removeProfileImageAction } from "@/features/profile/actions";
 
 export function useImageUpdate() {
-  const supabase = createClient();
-
-  const updateProfileImage = async (file: File, userId: string, currentImageUrl: string | null) => {
-    const fileExt = file.name.split(".").pop();
-    const fileName = `${userId}-${Date.now()}.${fileExt}`;
+  // 스토리지 업로드와 users.image 갱신은 서버에서 처리
+  const updateProfileImage = async (file: File) => {
+    const formData = new FormData();
+    formData.append("file", file);
 
     try {
-      if (currentImageUrl?.includes("profile-images")) {
-        const oldFileName = currentImageUrl.split("/").pop();
-        if (oldFileName) {
-          await supabase.storage.from("profile-images").remove([oldFileName]);
-        }
-      }
-
-      const { error: uploadError } = await supabase.storage
-        .from("profile-images")
-        .upload(fileName, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from("profile-images")
-        .getPublicUrl(fileName);
-
-      return publicUrl;
+      return await uploadProfileImage(formData);
     } catch (err) {
       console.error("이미지 업로드 프로세스 에러:", err);
       throw err;
     }
   };
 
-const removeProfileImage = async (currentImageUrl: string | null) => {
-  try {
-    if (currentImageUrl?.includes("profile-images")) {
-      const lastPart = currentImageUrl.split("/").pop();
-      if (lastPart) {
-        const fileName = lastPart.split("?")[0]; 
-        
-        const { error } = await supabase.storage
-          .from("profile-images")
-          .remove([fileName]);
-
-        if (error) throw error;
-      }
+  const removeProfileImage = async () => {
+    try {
+      await removeProfileImageAction();
+      return null;
+    } catch (err) {
+      console.error("이미지 제거 에러:", err);
+      throw err;
     }
-    return null;
-  } catch (err) {
-    console.error("이미지 제거 에러:", err);
-    throw err;
-  }
-};
+  };
 
   return { updateProfileImage, removeProfileImage };
 }

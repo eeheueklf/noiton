@@ -1,7 +1,7 @@
 import { useSession } from "next-auth/react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { likeService } from "../services/templateService";
+import { checkIsLiked, setLike } from "../actions";
 
 export function useLikeTemplate({ templateId, initialIsLiked }: {templateId:string, initialIsLiked:boolean}){
   const { data: session, status } = useSession();
@@ -11,7 +11,7 @@ export function useLikeTemplate({ templateId, initialIsLiked }: {templateId:stri
 
   const { data: isLiked } = useQuery({
     queryKey: ["templateLike", templateId],
-    queryFn: () => (userId ? likeService.checkIsLiked(userId, templateId) : false),
+    queryFn: () => checkIsLiked(templateId),
     initialData: initialIsLiked,
     enabled: !!userId,
   });
@@ -19,10 +19,7 @@ export function useLikeTemplate({ templateId, initialIsLiked }: {templateId:stri
   const { mutate, isPending } = useMutation({
     mutationFn: async (nextLiked: boolean) => {
       if (!userId) throw new Error("로그인이 필요합니다.");
-      return nextLiked
-        ? likeService.addLike(userId, templateId)
-        : likeService.removeLike(userId, templateId);
-
+      return setLike(templateId, nextLiked);
     },
     // 낙관적 업데이트
     onMutate: async (nextLiked) => {
@@ -37,7 +34,7 @@ export function useLikeTemplate({ templateId, initialIsLiked }: {templateId:stri
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["templateLike", templateId] });
-      queryClient.invalidateQueries({ queryKey: ["myLikeTemplates"] });
+      queryClient.invalidateQueries({ queryKey: ["likedTemplateIds"] });
       router.refresh(); 
     },
   });
