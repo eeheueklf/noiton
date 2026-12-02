@@ -2,19 +2,19 @@
 
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { createClient } from "@/utils/supabase/client";
 import LikeButtonIcon from "@/features/template/components/LikeButtonIcon";
 
 export function LikeStatus({ templateId }: { templateId: string }) {
   const { data: session, status } = useSession();
-  const supabase = createClient();
 
   const { data: isLiked, isLoading } = useQuery({
     queryKey: ["templateLike", templateId],
     queryFn: async () => {
       if (!session?.user?.id) return false;
 
-      const { data, error } = await supabase
+      // 로그인 사용자만 조회하므로 Supabase 클라이언트는 필요할 때 불러온다 (초기 번들에서 제외)
+      const { createClient } = await import("@/utils/supabase/client");
+      const { data, error } = await createClient()
         .from("likes")
         .select("*")
         .match({ user_id: session.user.id, template_id: templateId })
