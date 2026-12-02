@@ -42,6 +42,7 @@ export function TemplateCard({
             sizes="(max-width: 768px) 100vw, 300px" 
             className="object-cover transition-transform duration-300 hover:scale-102"
             preload={preload ?? index < 3}
+            fetchPriority={preload ? "high" : undefined}
           />
         </div>
       </Link>
