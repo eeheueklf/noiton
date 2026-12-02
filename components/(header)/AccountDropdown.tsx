@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store"
 
-// 프로필 모달은 Supabase 클라이언트를 쓰므로 열 때만 불러온다 (초기 번들에서 제외)
+// 프로필 모달은 열 때만 불러온다 (초기 번들에서 제외)
 const ProfileModal = dynamic(() => import("@/components/(header)/Profile/ProfileModal"), { ssr: false });
 
 export default function AccountDropDown() {
