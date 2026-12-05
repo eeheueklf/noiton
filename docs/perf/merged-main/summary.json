@@ -1,0 +1,156 @@
+{
+ "mobile": {
+  "rows": [
+   {
+    "run": 1,
+    "lcp": 3503.9637999999986,
+    "observedLcp": 1245,
+    "throttling": "simulate",
+    "element": "[노션 총 데이터베이스] 파일 정리 Page DB [div.group > a > div.relative > img.object-cover] top=500",
+    "ttfb": 103.84999996948243,
+    "loadDelay": 19.527000030517577,
+    "loadDuration": 1075.2199999694824,
+    "renderDelay": 46.88800003051758,
+    "serverResponse": 99,
+    "perfScore": 0.83
+   },
+   {
+    "run": 2,
+    "lcp": 2770.57805,
+    "observedLcp": 345,
+    "throttling": "simulate",
+    "element": "[노션 총 데이터베이스] 파일 정리 Page DB [div.group > a > div.relative > img.object-cover] top=500",
+    "ttfb": 118.678,
+    "loadDelay": 18.217,
+    "loadDuration": 52.740999969482424,
+    "renderDelay": 155.55800003051758,
+    "serverResponse": 115,
+    "perfScore": 0.96
+   },
+   {
+    "run": 3,
+    "lcp": 2930.7609,
+    "observedLcp": 411,
+    "throttling": "simulate",
+    "element": "[노션 총 데이터베이스] 파일 정리 Page DB [div.group > a > div.relative > img.object-cover] top=500",
+    "ttfb": 86.50199996948243,
+    "loadDelay": 82.65800003051758,
+    "loadDuration": 13.825,
+    "renderDelay": 227.61,
+    "serverResponse": 83,
+    "perfScore": 0.84
+   },
+   {
+    "run": 4,
+    "lcp": 2850.0525500000003,
+    "observedLcp": 327,
+    "throttling": "simulate",
+    "element": "[노션 총 데이터베이스] 파일 정리 Page DB [div.group > a > div.relative > img.object-cover] top=500",
+    "ttfb": 108.37,
+    "loadDelay": 16.186,
+    "loadDuration": 38.49899996948242,
+    "renderDelay": 164.17800003051758,
+    "serverResponse": 105,
+    "perfScore": 0.9
+   },
+   {
+    "run": 5,
+    "lcp": 2748.7711,
+    "observedLcp": 303,
+    "throttling": "simulate",
+    "element": "[노션 총 데이터베이스] 파일 정리 Page DB [div.group > a > div.relative > img.object-cover] top=500",
+    "ttfb": 98.864,
+    "loadDelay": 42.014,
+    "loadDuration": 16.52,
+    "renderDelay": 145.997,
+    "serverResponse": 96,
+    "perfScore": 0.96
+   }
+  ],
+  "medianLcp": 2850.0525500000003,
+  "medianObservedLcp": 345,
+  "medianBreakdown": {
+   "ttfb": 103.84999996948243,
+   "loadDelay": 19.527000030517577,
+   "loadDuration": 38.49899996948242,
+   "renderDelay": 155.55800003051758
+  }
+ },
+ "desktop": {
+  "rows": [
+   {
+    "run": 1,
+    "lcp": 683.2874999999999,
+    "observedLcp": 541,
+    "throttling": "simulate",
+    "element": "[데일리 플래너] DAILY DIARY DB [div.group > a > div.relative > img.object-cover] top=513",
+    "ttfb": 136.427,
+    "loadDelay": 21.988,
+    "loadDuration": 342.763,
+    "renderDelay": 39.676,
+    "serverResponse": 132,
+    "perfScore": 1
+   },
+   {
+    "run": 2,
+    "lcp": 669.8622,
+    "observedLcp": 368,
+    "throttling": "simulate",
+    "element": "[데일리 플래너] DAILY DIARY DB [div.group > a > div.relative > img.object-cover] top=513",
+    "ttfb": 104.099,
+    "loadDelay": 36.869,
+    "loadDuration": 21.696,
+    "renderDelay": 204.944,
+    "serverResponse": 100,
+    "perfScore": 1
+   },
+   {
+    "run": 3,
+    "lcp": 670.3848,
+    "observedLcp": 363,
+    "throttling": "simulate",
+    "element": "[데일리 플래너] DAILY DIARY DB [div.group > a > div.relative > img.object-cover] top=513",
+    "ttfb": 98.312,
+    "loadDelay": 34.345,
+    "loadDuration": 20.61,
+    "renderDelay": 209.635,
+    "serverResponse": 95,
+    "perfScore": 1
+   },
+   {
+    "run": 4,
+    "lcp": 660.3244,
+    "observedLcp": 356,
+    "throttling": "simulate",
+    "element": "[데일리 플래너] DAILY DIARY DB [div.group > a > div.relative > img.object-cover] top=513",
+    "ttfb": 99.73600003051757,
+    "loadDelay": 28.50399996948242,
+    "loadDuration": 24.789000030517577,
+    "renderDelay": 202.84799996948243,
+    "serverResponse": 96,
+    "perfScore": 1
+   },
+   {
+    "run": 5,
+    "lcp": 608.07835,
+    "observedLcp": 369,
+    "throttling": "simulate",
+    "element": "[데일리 플래너] DAILY DIARY DB [div.group > a > div.relative > img.object-cover] top=513",
+    "ttfb": 102.65400003051758,
+    "loadDelay": 49.56799996948242,
+    "loadDuration": 18.74900003051758,
+    "renderDelay": 197.6709999694824,
+    "serverResponse": 99,
+    "perfScore": 1
+   }
+  ],
+  "medianLcp": 669.8622,
+  "medianObservedLcp": 368,
+  "medianBreakdown": {
+   "ttfb": 102.65400003051758,
+   "loadDelay": 34.345,
+   "loadDuration": 21.696,
+   "renderDelay": 202.84799996948243
+  }
+ }
+}

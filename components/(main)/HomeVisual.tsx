@@ -18,12 +18,11 @@ const HomeSearchBar = dynamic(() =>
                     alt="banner"
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
-                    priority
                     className="object-contain transition-transform duration-500 hover:scale-110"
                     />
                 </div>
             </div>
-            <h1 className="text-[22px] font-bold tracking-tight mb-6 --font-nanum">
+            <h1 className="text-[22px] font-bold tracking-tight mb-6">
             노션 템플릿, 커버 사진, 아이콘 검색
             </h1>
             <HomeSearchBar />

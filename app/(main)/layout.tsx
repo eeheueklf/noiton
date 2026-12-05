@@ -1,5 +1,4 @@
 import NavHeader from "@/components/(header)/NavHeader";
-import { Providers } from "@/components/providers";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +8,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         
         {/* 컨텐츠 영역 */}
         <main className="flex flex-col min-h-[calc(100vh-64px)]">
-          <Providers>{children}</Providers>
+          {children}
         </main>
 
         {/* footer */}

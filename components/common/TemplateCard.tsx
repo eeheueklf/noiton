@@ -11,13 +11,16 @@ interface TemplateCardProps {
     keyword?: string;
     showDate?: boolean;
     index: number;
+    /** 지정하지 않으면 기존 동작(index < 3) 유지 */
+    preload?: boolean;
 }
 
 export function TemplateCard({
     template,
     keyword,
     showDate = false,
-    index
+    index,
+    preload
 }: TemplateCardProps){
 
   const titleContent = keyword 
@@ -38,7 +41,8 @@ export function TemplateCard({
             fill
             sizes="(max-width: 768px) 100vw, 300px" 
             className="object-cover transition-transform duration-300 hover:scale-102"
-            priority={index < 3}
+            preload={preload ?? index < 3}
+            fetchPriority={preload ? "high" : undefined}
           />
         </div>
       </Link>

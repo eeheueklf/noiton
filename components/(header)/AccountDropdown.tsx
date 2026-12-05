@@ -4,16 +4,18 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, LogOut, User } from "lucide-react";
-import { signOut } from "next-auth/react";
-import ProfileModal from "@/components/(header)/Profile/ProfileModal";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store"
+import { signOut, useSession } from "next-auth/react";
+import dynamic from "next/dynamic";
+
+// 프로필 모달은 열 때만 불러온다 (초기 번들에서 제외)
+const ProfileModal = dynamic(() => import("@/components/(header)/Profile/ProfileModal"), { ssr: false });
 
 export default function AccountDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { userInfo, isLoggedIn } = useSelector((state:RootState)=> state.user);
+  const { data: session } = useSession();
+  const userInfo = session?.user;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -25,7 +27,7 @@ export default function AccountDropDown() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
   
-  if (!isLoggedIn || !userInfo) return null;
+  if (!userInfo) return null;
 
   return (
     <>
@@ -65,10 +67,12 @@ export default function AccountDropDown() {
         </div>
       )}
     </div>
-    <ProfileModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+    {isModalOpen && (
+      <ProfileModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
       />
+    )}
       </>
   );
 }

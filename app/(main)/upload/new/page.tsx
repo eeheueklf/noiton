@@ -7,16 +7,16 @@ import { createClient } from "@/utils/supabase/client";
 import { redirect } from "next/navigation";
 import { CategorySelector } from "@/features/upload/components/CategorySelector";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
-import { RootState } from "@/store/store";
-import { useSelector } from "react-redux"; 
+import { useSession } from "next-auth/react";
 
 
 export default function NewTemplatePage() {
   const router = useRouter();
   const supabase = createClient();
-  const fileInputRef = useRef<HTMLInputElement>(null); 
-  const { userInfo, isLoggedIn } = useSelector((state: RootState) => state.user);
-  
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { data: session, status } = useSession();
+  const userInfo = session?.user;
+
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -30,23 +30,24 @@ export default function NewTemplatePage() {
 
     
   useEffect(() => {
-    if (isLoggedIn === false) {
+    if (status === "unauthenticated") {
       router.push("/login");
     }
-  }, [isLoggedIn, router]);
+  }, [status, router]);
 
-  if (isLoggedIn === null || (isLoggedIn && !userInfo)) {
+  // 훅은 조건부 return보다 먼저 호출해야 한다 (세션 로딩 → 인증 전환 시 훅 개수가 달라지지 않도록)
+  const isFormInvalid = useMemo(() => {
+    const requiredFields = ['title', 'slug', 'thumbnail_url', 'description', 'notion_page_id', 'category_id'];
+    return requiredFields.some(field => !formData[field as keyof typeof formData]?.trim());
+  }, [formData]);
+
+  if (status === "loading") {
     return (
         <LoadingSpinner />
     );
   }
 
-  if (!isLoggedIn || !userInfo) return null;
-  
-  const isFormInvalid = useMemo(() => {
-    const requiredFields = ['title', 'slug', 'thumbnail_url', 'description', 'notion_page_id', 'category_id'];
-    return requiredFields.some(field => !formData[field as keyof typeof formData]?.trim());
-  }, [formData]);
+  if (!userInfo) return null;
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
