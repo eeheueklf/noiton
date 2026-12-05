@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { useSession } from "next-auth/react";
 import { X } from "lucide-react";
 import { useUserUpdate } from "@/features/useUserUpdate";
 import { useImageUpdate } from "@/features/useImageUpdate"; 
@@ -13,7 +12,8 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 export default function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void;}) {
   const { updateName, updateImage } = useUserUpdate();
   const { updateProfileImage, removeProfileImage } = useImageUpdate();
-  const { userInfo, isLoggedIn } = useSelector((state: RootState) => state.user);
+  const { data: session } = useSession();
+  const userInfo = session?.user;
   
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
@@ -58,7 +58,7 @@ export default function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onC
   };
 
   if (!isOpen) return null;
-  if (!isLoggedIn || !userInfo || !userInfo.id) return null;
+  if (!userInfo?.id) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">

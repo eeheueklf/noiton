@@ -5,26 +5,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import AccountDropDown from "./AccountDropdown";
-import { useDispatch } from "react-redux";
-import { setCredentials } from "@/store/slices/userSlice";
-import { useEffect } from "react";
 
 export default function NavHeader() {
   const pathname = usePathname();
-
-  const dispatch = useDispatch();
   const { data: session } = useSession();
-
-  useEffect(() =>{
-    if(session?.user){
-      dispatch(setCredentials({
-        id: session.user.id,
-        name: session.user.name,
-        email: session.user.email,
-        image: session.user.image,
-      }));
-    } 
-  },[session, dispatch])
 
   const navLinks = [
     { name: "템플릿", href: "/" },
